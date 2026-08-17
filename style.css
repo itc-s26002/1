@@ -1,0 +1,32 @@
+body {
+    font-family: sans-serif;
+    text-align: center;
+    background-color: #fff8e7;
+    margin: 0;
+    padding: 50px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+a {
+    display: block;
+    width: 300px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #ffcc66;
+    color: #333;
+    text-decoration: none;
+    border-radius: 15px;
+    font-size: 20px;
+}
+
+a:hover {
+    background-color: #ff9966;
+}

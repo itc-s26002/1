@@ -1,0 +1,86 @@
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+      <title>選択型ウェブストーリー</title>
+    <meta name="description" content="ストーリー">
+  <title>選択式Webストーリー</title>
+
+  <style>
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #1A1A1A; color: #F0F0F0; margin: 0; padding: 20px; box-sizing: border-box; }
+    .story-card { background: #2A2A2A; padding: 30px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); text-align: center; }
+    h1 { font-size: 1.5rem; margin-bottom: 20px; color: #FF4D4D; }
+    p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; }
+    .hidden { display: none; }
+    button { display: block; width: 100%; margin: 12px 0; padding: 14px; font-size: 1rem; font-weight: bold; background: #E50914; color: #fff; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+    button:hover { background: #B80710; transform: translateY(-1px); }
+    button:active { transform: translateY(1px); }
+    .reset-btn { background: #444; }
+    .reset-btn:hover { background: #555; }
+    .action-btn { background: #007BFF; }
+    .action-btn:hover { background: #0056B3; }
+    .success { color: #4CAF50; font-weight: bold; }
+    .fail { color: #FF4D4D; font-weight: bold; }
+    .panic { color: #FF9800; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="story-card">
+    <h1>VSゴキブリ！撃退大作戦</h1>
+ <!-- シーン1: 遭遇 -->
+    <div id="scene-start" class="scene">
+      <p>リビングの床に、黒く光る恐ろしい影（約4cm）が現れた！カサカサと動いている…。どうする！？</p>
+      <button onclick="changeScene('scene-newspaper')">1. 新聞紙の棒で潰す</button>
+      <button onclick="changeScene('scene-spray')">2. 殺虫スプレーをかける</button>
+      <button onclick="changeScene('scene-dad')">3. お父さんに頼む</button>
+      <button onclick="changeScene('scene-walk')">4. 外に出て散歩（現実逃避）</button>
+    </div>
+
+    <!--シーン１　新聞紙-->
+        <div id="scene-newspaper" class="scene hidden">
+      <p class="success">【一長一短の勝利】</p>
+      <p>渾身の一撃がヒット！見事に仕留めたものの、いざ新聞紙を持ち上げると、潰れた姿を間近で見るハメに……。さらに床には謎の体液。退治はできたが、「床の雑巾がけ」と「精神的ダメージ」という過酷な試練があなたを待ち受けていた。</p>
+      <button class="reset-btn" onclick="changeScene('scene-start')">最初からやり直す</button>
+    </div>
+
+    <!-- 2. 殺虫スプレーの結末 -->
+    <div id="scene-spray" class="scene hidden">
+      <p class="fail">【想定外の大パニック】</p>
+      <p>シューッと勢いよくスプレーを噴射！しかし、薬効が効き始めるまでの数秒間、苦しんだゴキブリが狂ったように部屋中を爆走し、まさかのあなたに向かって飛んできた！阿鼻叫喚の中、敵はクローゼットの奥深くへと消え去った……。</p>
+      <button class="reset-btn" onclick="changeScene('scene-start')">もう一度挑戦する</button>
+    </div>
+
+    <!-- 3. お父さんに頼む（パターンBへ固定） -->
+    <div id="scene-dad" class="scene hidden">
+      <p class="panic">【前代未聞のピンチ】</p>
+      <p>「お父さん、出た！！」と悲鳴を上げると、両手に武器を持ったお父さんが登場！…と思いきや、「うわあああ！」とお父さんの方が大声を上げ、スプレーを四方に乱射。部屋が白く染まる中、ゴキブリと一緒に二人で部屋から逃げ出すハメになった。まだ奴はリビングにいる！どうする！？</p>
+      <button class="action-btn" onclick="changeScene('scene-mom')">最終兵器「お母さん」に頼む</button>
+      <button class="reset-btn" onclick="changeScene('scene-start')">自分でなんとかする（最初に戻る）</button>
+    </div>
+
+    <!-- 3から派生: お母さんに頼むの結末 -->
+    <div id="scene-mom" class="scene hidden">
+      <p class="success">【我が家の真の支配者】</p>
+      <p>「まったく情けないねぇ」と、リビングの修羅場に降臨したお母さん。パートのチラシを丸めると、無表情のまま目にも留まらぬ速さで一閃！パシィィン！という快音と共に、ゴキブリは一撃のもとに粉砕された。お父さんとあなたは、ただただお母さんに平伏するしかなかった…。</p>
+      <button class="reset-btn" onclick="changeScene('scene-start')">最初から遊ぶ</button>
+    </div>
+
+    <!-- 4. 外に出て散歩の結末 -->
+    <div id="scene-walk" class="scene hidden">
+      <p class="fail">【冷酷な帰還】</p>
+      <p>「よし、見なかったことにしよう」と財布だけ持って夜の街へ。冷たい缶コーヒーを飲み、30分ほど散歩してリフレッシュして帰宅。ガチャリとドアを開けると、なんと玄関マットの上で、アイツがあなたの帰りをお出迎えしていた……。</p>
+      <button class="reset-btn" onclick="changeScene('scene-start')">現実を受け入れてやり直す</button>
+    </div>
+
+  </div>
+
+  <script>
+    function changeScene(sceneId) {
+      const scenes = document.querySelectorAll('.scene');
+      scenes.forEach(scene => scene.classList.add('hidden'));
+      document.getElementById(sceneId).classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
